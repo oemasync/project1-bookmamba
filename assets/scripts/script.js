@@ -38,7 +38,6 @@ function ratingFilter() {
   if (bookResponse.items[i].volumeInfo.averageRating >= 4) {
     filteredBooks.push(bookResponse.items[i]);
   }
-  console.log(filteredBooks);
 }
 var text_truncate = function(str, length, ending) {
   if (length == null) {
@@ -65,7 +64,7 @@ function bookData() { //used to be called nextBook. renamed for readability.
   $("#rating").text(filteredBooks[random].volumeInfo.averageRating);
   shortenDescription()
 
-  if (typeof filteredBooks[random].volumeInfo.imageLinks == "undefined") { //in case the JSON does not return a thumbnail to display.
+  if (typeof filteredBooks[random].volumeInfo.imageLinks === "undefined") { //in case the JSON does not return a thumbnail to display.
     $("#bookCover").attr("src","assets/images/128x176_placeholder.png"); //shows placeholder if no thumbnail.
   } else {
     $("#bookCover").attr("src",filteredBooks[random].volumeInfo.imageLinks.thumbnail); 
@@ -103,7 +102,7 @@ function shortenDescription() {
 
 function expandQuote() {
   $("#quote-more, #quote-less").click(function() {
-    if ($("#quote-text").text() == truncatedQuote) { //if it's already trimmed, 
+    if ($("#quote-text").text() === truncatedQuote) { //if it's already trimmed, 
       $("#quote-text").text(fullQuote) //show full quote.
       $("#quote-more").hide();
       $("#quote-less").show();
@@ -117,7 +116,7 @@ function expandQuote() {
 
 function expandDescription() {
   $("#read-more, #read-less").click(function() {
-    if ($("#descriptionText").text() == truncatedDescription) {
+    if ($("#descriptionText").text() === truncatedDescription) {
       $("#descriptionText").text(fullDescription)
       $("#read-more").hide();
       $("#read-less").show();
@@ -148,9 +147,8 @@ function searchAjax() { //used to be called runAjax. renamed for readability.
     url: queryURL,
     method: "GET"
   }).then(function(response) {
-    //assigning global variable bookResponse the value of repsonse so we can use response outside of this function.
+    //assigning global variable bookResponse the value of response so we can use response outside of this function.
     bookResponse = response;
-    console.log(bookResponse);
     ratingFilter()
     bookData()
     shareButtons()
@@ -166,9 +164,7 @@ function quotesAjax(){
   }).then(function(response) { 
     var data = JSON.parse(response)
     var random = Math.floor(Math.random() * Math.max(data.length, 1));
-    console.log(random)
     quoteResponse = data[random % data.length];
-    console.log(quoteResponse);
     shortenQuote()
     $("#quote-spinner").hide();
     $("#quote-author").text("-"+data[random].author);
@@ -178,13 +174,12 @@ function quotesAjax(){
 
 //k
 function topSellersAjax() {
-  var queryURL = "https://api.nytimes.com/svc/books/v3/lists/current/Combined%20Print%20and%20E-Book%20Fiction.json?api-key=6ad84e249d054efeaefe1abb8f89df5b"
+  var queryURL = "https://api.nytimes.com/svc/books/v3/lists/current/Combined%20Print%20and%20E-Book%20Fiction.json"
   $.ajax({
     url: queryURL,
     method: "GET"
   }).then(function(response) {
     nyResponse = response;
-    console.log(nyResponse);
     $("#rank-one-title").html(response.results.books[0].title);
     $("#rank-one-author").text(response.results.books[0].author);
     $("#bestSellerCover").attr("src",response.results.books[0].book_image);
@@ -240,7 +235,7 @@ function shareButtons() {
 //k
 function readMore() {
   $("#nytBook1").click(function() {
-    if (nyResponse.results.books[0].book_review_link == "") {
+    if (nyResponse.results.books[0].book_review_link === "") {
       window.open(nyResponse.results.books[0].amazon_product_url);
     } else {
       window.open(nyResponse.results.books[0].book_review_link);
@@ -248,14 +243,14 @@ function readMore() {
     }
   });
   $("#nytBook2").click(function() {
-    if (nyResponse.results.books[1].book_review_link == "") {
+    if (nyResponse.results.books[1].book_review_link === "") {
       window.open(nyResponse.results.books[1].amazon_product_url);
   } else {
     window.open(nyResponse.results.books[1].book_review_link);
     }
   });
   $("#nytBook3").click(function() {
-    if (nyResponse.results.books[2].book_review_link == "") {
+    if (nyResponse.results.books[2].book_review_link === "") {
       window.open(nyResponse.results.books[2].amazon_product_url);
   } else {
     window.open(nyResponse.results.books[2].book_review_link);
