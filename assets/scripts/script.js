@@ -39,7 +39,7 @@ function ratingFilter() {
   }
   console.log(filteredBooks);
 }
-text_truncate = function(str, length, ending) {
+var text_truncate = function(str, length, ending) {
   if (length == null) {
     length = 100;
   }
