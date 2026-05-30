@@ -9,6 +9,7 @@ var lastrandom = 0;
 var random = 0;
 
 var ISBN;
+var truncatedQuote, fullQuote, truncatedDescription, fullDescription;
 
 //k
 function loadPage() {
