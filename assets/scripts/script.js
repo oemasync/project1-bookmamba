@@ -1,15 +1,15 @@
-var userInput = "";
-var filteredBooks = [];
+let userInput = "";
+let filteredBooks = [];
 
-var bookResponse = "";
-var nyResponse = "";
-var quoteResponse = "";
+let bookResponse = "";
+let nyResponse = "";
+let quoteResponse = "";
 
-var lastrandom = 0;
-var random = 0;
+let lastrandom = 0;
+let random = 0;
 
-var ISBN;
-var truncatedQuote, fullQuote, truncatedDescription, fullDescription;
+let ISBN;
+let truncatedQuote, fullQuote, truncatedDescription, fullDescription;
 
 //k
 function loadPage() {
@@ -23,9 +23,9 @@ function loadPage() {
 }
 
 function enterKey(){
-  var enterText = document.getElementById("search-bar");
+  const enterText = document.getElementById("search-bar");
   enterText.addEventListener("keyup", function(event) {
-    if (event.keyCode===13) {
+    if (event.keyCode === 13) {
       event.preventDefault();
       userInput = $("#search-bar").val();
       searchAjax();
@@ -34,16 +34,16 @@ function enterKey(){
 }
 //o
 function ratingFilter() {
-  for (var i = 0; i < bookResponse.items.length; i++)
+  for (let i = 0; i < bookResponse.items.length; i++) {
   if (bookResponse.items[i].volumeInfo.averageRating >= 4) {
     filteredBooks.push(bookResponse.items[i]);
   }
 }
-var text_truncate = function(str, length, ending) {
-  if (length == null) {
+const text_truncate = function(str, length, ending) {
+  if (length === null) {
     length = 100;
   }
-  if (ending == null) {
+  if (ending === null) {
     ending = '..."';
   }
   if (str.length > length) {
@@ -86,8 +86,8 @@ function shortenQuote() {
 function shortenDescription() {
   truncatedDescription = text_truncate('"'+filteredBooks[random].volumeInfo.description+'"', 200);
   fullDescription = '"'+filteredBooks[random].volumeInfo.description+'"';
-  var testDescription = filteredBooks[random].volumeInfo.description;
-  if (typeof testDescription != "undefined") {
+  const testDescription = filteredBooks[random].volumeInfo.description;
+  if (typeof testDescription !== "undefined") {
     if (testDescription.length > 200) {
     fullDescription = '"'+filteredBooks[random].volumeInfo.description+'"';
     $("#descriptionText").text(truncatedDescription)
@@ -142,7 +142,7 @@ function searchButton() {
 
 function searchAjax() { //used to be called runAjax. renamed for readability.
   filteredBooks = [];
-  var queryURL = "https://www.googleapis.com/books/v1/volumes?q="+userInput;
+  const queryURL = "https://www.googleapis.com/books/v1/volumes?q="+userInput;
   $.ajax({
     url: queryURL,
     method: "GET"
@@ -157,24 +157,24 @@ function searchAjax() { //used to be called runAjax. renamed for readability.
 }
 
 function quotesAjax(){
-  var queryURL = "https://type.fit/api/quotes"
+  const queryURL = "https://type.fit/api/quotes"
   $.ajax({
     url: queryURL,
     method: "GET"
   }).then(function(response) { 
-    var data = JSON.parse(response)
-    var random = Math.floor(Math.random() * Math.max(data.length, 1));
-    quoteResponse = data[random % data.length];
+    const data = JSON.parse(response)
+    const r = Math.floor(Math.random() * Math.max(data.length, 1));
+    quoteResponse = data[r % data.length];
     shortenQuote()
     $("#quote-spinner").hide();
-    $("#quote-author").text("-"+data[random].author);
+    $("#quote-author").text("-"+data[r].author);
     $("#nyTimes").show();
   });
 }
 
 //k
 function topSellersAjax() {
-  var queryURL = "https://api.nytimes.com/svc/books/v3/lists/current/Combined%20Print%20and%20E-Book%20Fiction.json"
+  const queryURL = "https://api.nytimes.com/svc/books/v3/lists/current/Combined%20Print%20and%20E-Book%20Fiction.json"
   $.ajax({
     url: queryURL,
     method: "GET"
@@ -204,14 +204,14 @@ function buyNow() {
 function getParameterByName(name, url) {
   if (!url) url = window.location.href;
   name = name.replace(/[\[\]]/g, "\\$&");
-  var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
-      results = regex.exec(url);
+  const regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)");
+  const results = regex.exec(url);
   if (!results) return null;
   if (!results[2]) return '';
   return decodeURIComponent(results[2].replace(/\+/g, " "));
 }
 // Give the parameter a variable name
-var dynamicContent = getParameterByName('q');
+const dynamicContent = getParameterByName('q');
 
 $(document).ready(function() {
 
@@ -222,13 +222,13 @@ if (dynamicContent) {
 });
 
 function shareButtons() {
-  var craftedURL = "https://www.amazon.com/s?k="+ISBN+"&i=stripbooks&ref=sdp_tx_srch";
+  const craftedURL = "https://www.amazon.com/s?k="+ISBN+"&i=stripbooks&ref=sdp_tx_srch";
 
-  var twitterURL = "https://twitter.com/intent/tweet?text=Check out this book! "+craftedURL;
+  const twitterURL = "https://twitter.com/intent/tweet?text=Check out this book! "+craftedURL;
   $("#twitter-button").attr("href", twitterURL)
-  var facebookURL = "https://www.facebook.com/sharer/sharer.php?u="+craftedURL+"&quote=Check out this book!";
+  const facebookURL = "https://www.facebook.com/sharer/sharer.php?u="+craftedURL+"&quote=Check out this book!";
   $("#facebook-button").attr("href", facebookURL)
-  var linkedinURL = "http://www.linkedin.com/shareArticle?mini=true&url="+craftedURL+"&title=Check out this book!!&summary=&source="+craftedURL;
+  const linkedinURL = "http://www.linkedin.com/shareArticle?mini=true&url="+craftedURL+"&title=Check out this book!!&summary=&source="+craftedURL;
   $("#linkedin-button").attr("href", linkedinURL)
 }
 
