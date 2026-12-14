@@ -39,8 +39,13 @@ body {
     max-width: 195px;
 }
 
-#nextBtn:hover{
+#nextBtn{
     cursor: pointer;
+    background: none;
+    border: none;
+    font-size: inherit;
+    font-family: inherit;
+    color: inherit;
 }
 
 .buy-button  {
