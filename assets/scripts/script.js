@@ -67,7 +67,8 @@ function bookData() { //used to be called nextBook. renamed for readability.
   if (typeof filteredBooks[random].volumeInfo.imageLinks === "undefined") { //in case the JSON does not return a thumbnail to display.
     $("#bookCover").attr("src","assets/images/128x176_placeholder.png"); //shows placeholder if no thumbnail.
   } else {
-    $("#bookCover").attr("src",filteredBooks[random].volumeInfo.imageLinks.thumbnail); 
+    $("#bookCover").removeAttr("alt");
+    $("#bookCover").attr("src",filteredBooks[random].volumeInfo.imageLinks.thumbnail);
   }
   ISBN = filteredBooks[random].volumeInfo.industryIdentifiers[0].identifier;
 }
